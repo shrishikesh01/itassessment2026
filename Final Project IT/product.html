@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Products</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+body {
+    font-family: Arial;
+    background: #f4f4f4;
+    text-align: center;
+}
+
+nav a {
+    margin: 10px;
+    text-decoration: none;
+    color: blue;
+}
+
+.search-box {
+    margin: 20px;
+}
+
+.search-box input {
+    padding: 10px;
+    width: 250px;
+}
+
+.container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.product {
+    background: white;
+    width: 250px;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px gray;
+}
+
+.product img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+.price {
+    font-size: 18px;
+    color: green;
+}
+
+.old-price {
+    text-decoration: line-through;
+    color: red;
+}
+
+button {
+    margin-top: 10px;
+    padding: 10px;
+    background: black;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+button:hover {
+    background: orange;
+}
+
+.offer {
+    background: red;
+    color: white;
+    padding: 5px;
+    display: inline-block;
+    margin-bottom: 10px;
+    border-radius: 5px;
+}
+
+.hidden {
+    display: none;
+}
+
+.not-found {
+    color: red;
+    font-size: 20px;
+    margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>JORDAN</h1>
+<nav>
+<a href="index.html">Home</a> &nbsp;&nbsp;&nbsp;
+<a href="products.html">Products</a> &nbsp;&nbsp;&nbsp;
+<a href="gallery.html">Gallery</a> &nbsp;&nbsp;&nbsp;
+<a href="about.html">About</a> &nbsp;&nbsp;&nbsp;
+<a href="contact.html">Contact</a> &nbsp;&nbsp;&nbsp;
+<a href="sitemap.html">Site Map</a> &nbsp;&nbsp;&nbsp;
+</nav>
+</header>
+
+<div class="search-box">
+    <input type="text" id="searchInput" placeholder="Search shoes..." onkeyup="searchProduct()">
+</div>
+
+<div class="container" id="productList">
+
+<div class="product">
+    <div class="offer">20% OFF</div>
+    <img src="AIR JORDAN MID.avif">
+    <h3>AIR JORDAN MID</h3>
+    <p class="price">NPR 18,400 <span class="old-price">NPR 23,000</span></p>
+    <button>Add to Cart</button>
+</div>
+
+<div class="product">
+     <div class="offer">20% OFF</div>
+    <img src="AIR JORDAN RTR HIGH OG FC.avif">
+    <h3>JORDAN RTR HIGH OG</h3>
+    <p class="price">NPR 21,600 <span class="old-price">NPR 27,000</span></p>
+    <button>Add to Cart</button>
+</div>
+
+<div class="product">
+     <div class="offer">20% OFF</div>
+    <img src="AIR JORDAN RETRO HIGH OG.avif">
+    <h3>RETRO HIGH OG</h3>
+    <p class="price">NPR 20,000 <span class="old-price">NPR 25,000</span></p>
+    <button>Add to Cart</button>
+</div>
+
+<div class="product">
+     <div class="offer">20% OFF</div>
+    <img src="JORDAN RETRO LOW OG (PS).avif">
+    <h3>RETRO LOW OG</h3>
+    <p class="price">NPR 25,600 <span class="old-price">NPR 32,000</span></p>
+    <button>Add to Cart</button>
+</div>
+
+<div class="product">
+     <div class="offer">20% OFF</div>
+    <img src="JORDAN TATUM LEA.avif">
+    <h3>JORDAN RETRO TATUM</h3>
+    <p class="price">NPR 26,800 <span class="old-price">NPR 33,500</span></p>
+    <button>Add to Cart</button>
+</div>
+
+<div class="product">
+     <div class="offer">20% OFF</div>
+    <img src="WMNS JORDAN HEIR SERIES PM.avif">
+    <h3>JORDAN HEIR SERIES PM</h3>
+    <p class="price">NPR 36,000 <span class="old-price">NPR 45,000</span></p>
+    <button>Add to Cart</button>
+</div>
+
+<div class="product">
+     <div class="offer">20% OFF</div>
+    <img src="WMNS JORDAN HEIR SERIES.avif">
+    <h3>JORDAN HEIR SERIES</h3>
+    <p class="price">NPR 30,800 <span class="old-price">NPR 38,500</span></p>
+    <button>Add to Cart</button>
+</div>
+
+
+</div>
+
+<p id="notFound" class="not-found hidden">Product Not Found</p>
+
+<script>
+function searchProduct() {
+    let input = document.getElementById("searchInput").value.toLowerCase();
+    let products = document.getElementsByClassName("product");
+    let found = false;
+
+    for (let i = 0; i < products.length; i++) {
+        let title = products[i].getElementsByTagName("h3")[0].innerText.toLowerCase();
+
+        if (title.includes(input)) {
+            products[i].style.display = "block";
+            found = true;
+        } else {
+            products[i].style.display = "none";
+        }
+    }
+
+    if (found) {
+        document.getElementById("notFound").classList.add("hidden");
+    } else {
+        document.getElementById("notFound").classList.remove("hidden");
+    }
+}
+</script>
+
+<footer>
+<p>JORDAN | Kathmandu | <a href="mailto:jordan@shoebrand.com">Email Us</a></p>
+</footer>
+
+</body>
+</html>
